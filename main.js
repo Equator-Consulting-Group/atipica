@@ -10,12 +10,24 @@
 
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const video = document.querySelector(".portada video");
+  if (video && video.dataset.ancho && matchMedia("(min-aspect-ratio: 1/1)").matches) {
+    video.poster = video.dataset.posterAncho; video.src = video.dataset.ancho;
+    if (!quieto) video.play().catch(() => {});
+  }
   if (quieto && video) { video.removeAttribute("autoplay"); video.pause(); }
+
+  // En la portada la cabecera va transparente sobre el video y se vuelve sólida al bajar
+  const cabecera = document.querySelector(".cabecera");
+  if (cabecera && document.body.classList.contains("p-inicio")) {
+    const solida = () => cabecera.classList.toggle("cabecera--solida", scrollY > 30 || document.getElementById("menu")?.classList.contains("abierto"));
+    solida(); addEventListener("scroll", solida, { passive: true });
+    document.querySelector(".cabecera__menu")?.addEventListener("click", () => setTimeout(solida));
+  }
 
   // Cada gema brilla una vez al entrar en pantalla; con el dedo o el mouse, otra vez.
   const brillar = (g) => { g.classList.remove("brilla"); void g.offsetWidth; g.classList.add("brilla"); };
   const gemas = document.querySelectorAll(".gema");
-  for (const s of document.querySelectorAll(".portada__texto, .vitrina h2, .vitrina__nota, .pieza, .tira__cabeza, .tira__pieza, .como__texto, .armar, .local__foto, .local__texto, .cabeza-pagina, .pasos li, .galeria figure, .cierre")) s.classList.add("aparece");
+  for (const s of document.querySelectorAll(".titulo, .intro p, .pieza, .tira__pieza, .como__texto, .armar, .local__foto, .local__texto, .cabeza-pagina, .pasos__lista li, .galeria figure, .cierre")) s.classList.add("aparece");
 
   if (!quieto && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((entradas) => {
@@ -202,7 +214,7 @@
       const { id, nombre, cat, tono } = f.dataset;
       v("vista-img").src = `assets/fotos/${id}.webp`; v("vista-img").alt = nombre;
       v("vista-nombre").textContent = nombre;
-      v("vista-cat").textContent = nombresCat[cat] || "";
+      v("vista-cat").textContent = `Nº ${f.dataset.num} · ${nombresCat[cat] || ""}`;
       v("vista-tono").textContent = nombresTono[tono] || "";
       v("vista-wa").href = waUrl(`Hola Atípica, vi en su web: ${nombre}. ¿Sigue disponible?`);
       v("vista-wa").target = "_blank";
