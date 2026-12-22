@@ -7,18 +7,22 @@
 <meta name="description" content="Joyas de Atípica, Cumbayá. Pide por WhatsApp y te las entregamos.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f1ebe3">
-<!-- Número de WhatsApp de la dueña, solo dígitos con código de país (593...). Vacío = pendiente. -->
 <meta name="whatsapp" content="">
-<meta property="og:title" content="Atípica Joyería Fina">
-<meta property="og:description" content="Las joyas siguen. Pide por WhatsApp.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:title" content="Atípica Joyería Fina · Cumbayá">
+<meta property="og:description" content="Joyas de Atípica, Cumbayá. Pide por WhatsApp y te las entregamos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://equator-consulting-group.github.io/atipica/">
+<meta property="og:image" content="https://equator-consulting-group.github.io/atipica/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Atípica Joyería Fina","url":"https://equator-consulting-group.github.io/atipica/","image":"https://equator-consulting-group.github.io/atipica/assets/og.jpg","logo":"https://equator-consulting-group.github.io/atipica/assets/logo-atipica.png","address":{"@type":"PostalAddress","streetAddress":"Francisco de Orellana E1-126","addressLocality":"Cumbayá","addressRegion":"Pichincha","addressCountry":"EC"}}</script>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fuentes/switzer-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-
+<body class="p-inicio">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <symbol id="gema" viewBox="0 0 40 56">
     <path d="M9 1h22l8 8v38l-8 8H9l-8-8V9z M13 7h14l6 6v30l-6 6H13l-6-6V13z M9 1l4 6 M31 1l-4 6 M39 9l-6 4 M39 47l-6-4 M31 55l-4-6 M9 55l4-6 M1 47l6-4 M1 9l6 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
@@ -29,10 +33,12 @@
 </svg>
 
 <header class="cabecera">
-  <a href="#inicio" class="cabecera__logo"><img src="assets/logo-atipica.png" alt="Atípica Joyería Fina" width="1040" height="360"></a>
-  <a class="cabecera__wa js-wa" data-msg="Hola Atípica, quiero ver sus joyas." href="#pedir">
-    <svg aria-hidden="true"><use href="#wa"/></svg><span>Escríbenos</span>
-  </a>
+  <a href="index.html" class="cabecera__logo"><img src="assets/logo-atipica.png" alt="Atípica Joyería Fina, inicio" width="1040" height="360"></a>
+  <nav class="menu" id="menu" aria-label="Principal"><a href="joyas.html">Joyas</a><a href="como-comprar.html">Cómo comprar</a><a href="la-tienda.html">La tienda</a></nav>
+  <div class="cabecera__acciones">
+    <a class="cabecera__wa js-wa" data-msg="Hola Atípica, quiero ver sus joyas." href="como-comprar.html#mensaje"><svg aria-hidden="true"><use href="#wa"/></svg><span>Escríbenos</span></a>
+    <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menú</span><i></i><i></i></button>
+  </div>
 </header>
 
 <main>
@@ -40,9 +46,10 @@
     <div class="portada__texto">
       <h1>Atípica deja el local. <em>Las joyas siguen.</em></h1>
       <p>Escríbenos por WhatsApp, cuéntanos qué buscas y te la llevamos.</p>
-      <a class="boton js-wa" data-msg="Hola Atípica, quiero ver sus joyas." href="#pedir">
-        <svg aria-hidden="true"><use href="#wa"/></svg>Escribir por WhatsApp
-      </a>
+      <div class="portada__botones">
+        <a class="boton js-wa" data-msg="Hola Atípica, quiero ver sus joyas." href="como-comprar.html#mensaje"><svg aria-hidden="true"><use href="#wa"/></svg>Escribir por WhatsApp</a>
+        <a class="boton boton--claro" href="joyas.html">Ver las joyas</a>
+      </div>
     </div>
     <figure class="portada__gema">
       <img class="portada__flores" src="assets/flores-funda.png" alt="" width="1740" height="1524">
@@ -52,52 +59,81 @@
     </figure>
   </section>
 
-  <section class="vitrina" id="pedir" aria-labelledby="t-vitrina">
+  <section class="vitrina" aria-labelledby="t-vitrina">
     <h2 id="t-vitrina">¿Qué buscas?</h2>
-    <p class="vitrina__nota">Toca una y te respondemos por WhatsApp con lo que tenemos.</p>
+    <p class="vitrina__nota">Elige y mira lo que hay en la vitrina.</p>
     <ul class="vitrina__lista">
-      <li><a class="pieza js-wa" data-msg="Hola Atípica, quiero ver los collares que tienen." href="#pedir">
-        <span class="gema"><img src="assets/fotos/collares.webp" alt="Collar con dije en un busto de la vitrina" width="800" height="800" loading="lazy"></span>
-        <span class="pieza__nombre">Collares</span></a></li>
-      <li><a class="pieza js-wa" data-msg="Hola Atípica, quiero ver los dijes que tienen." href="#pedir">
-        <span class="gema"><img src="assets/fotos/dijes.webp" alt="Dije de piedra clara en cadena fina" width="800" height="800" loading="lazy"></span>
-        <span class="pieza__nombre">Dijes</span></a></li>
-      <li><a class="pieza js-wa" data-msg="Hola Atípica, quiero ver los aretes que tienen." href="#pedir">
-        <span class="gema"><img src="assets/fotos/aretes.webp" alt="Aretes dorados y plateados en una oreja de exhibición" width="800" height="800" loading="lazy"></span>
-        <span class="pieza__nombre">Aretes</span></a></li>
-      <li><a class="pieza js-wa" data-msg="Hola Atípica, quiero ver los anillos que tienen." href="#pedir">
-        <span class="gema"><img src="assets/fotos/anillos.webp" alt="Bandeja de anillos plateados" width="800" height="800" loading="lazy"></span>
-        <span class="pieza__nombre">Anillos</span></a></li>
+      <li><a class="pieza" href="joyas.html#collares"><span class="gema"><img src="assets/fotos/collares.webp" alt="Collar con dije redondo en un busto de la vitrina" width="640" height="640" loading="lazy"></span><span class="pieza__nombre">Collares y dijes</span></a></li>
+      <li><a class="pieza" href="joyas.html#aretes"><span class="gema"><img src="assets/fotos/aretes.webp" alt="Aretes dorados en forma de hoja sobre una concha" width="640" height="640" loading="lazy"></span><span class="pieza__nombre">Aretes</span></a></li>
+      <li><a class="pieza" href="joyas.html#anillos"><span class="gema"><img src="assets/fotos/anillos.webp" alt="Bandeja de anillos plateados" width="640" height="640" loading="lazy"></span><span class="pieza__nombre">Anillos</span></a></li>
+      <li><a class="pieza" href="joyas.html#pulseras"><span class="gema"><img src="assets/fotos/j-pulseras-negras.webp" alt="Pulseras negras en la vitrina" width="640" height="640" loading="lazy"></span><span class="pieza__nombre">Pulseras</span></a></li>
     </ul>
   </section>
 
-  <section class="como" aria-labelledby="t-como">
-    <svg class="como__gema" aria-hidden="true"><use href="#gema"/></svg>
-    <h2 id="t-como">Así compras</h2>
-    <p>Nos escribes. Te mostramos las piezas que hay. Acordamos el pago y la entrega.</p>
+  <section class="tira" aria-labelledby="t-tira">
+    <div class="tira__cabeza">
+      <h2 id="t-tira">En la vitrina</h2>
+      <p>Pregunta por la que te guste y te decimos si sigue disponible.</p>
+    </div>
+    <ul class="tira__lista">
+      <li><a class="tira__pieza" href="joyas.html#p-p-busto"><span class="gema"><img src="assets/fotos/p-busto.webp" alt="Collar con dije ovalado" width="640" height="640" loading="lazy"></span><span class="tira__nombre">Collar con dije ovalado</span><span class="tira__accion">Ver de cerca</span></a></li>
+      <li><a class="tira__pieza" href="joyas.html#p-j-collar-dorado"><span class="gema"><img src="assets/fotos/j-collar-dorado.webp" alt="Collar dorado con dije" width="640" height="640" loading="lazy"></span><span class="tira__nombre">Collar dorado con dije</span><span class="tira__accion">Ver de cerca</span></a></li>
+      <li><a class="tira__pieza" href="joyas.html#p-aretes"><span class="gema"><img src="assets/fotos/aretes.webp" alt="Aretes dorados en forma de hoja" width="640" height="640" loading="lazy"></span><span class="tira__nombre">Aretes dorados en forma de hoja</span><span class="tira__accion">Ver de cerca</span></a></li>
+      <li><a class="tira__pieza" href="joyas.html#p-p-gotas"><span class="gema"><img src="assets/fotos/p-gotas.webp" alt="Aretes de gota" width="640" height="640" loading="lazy"></span><span class="tira__nombre">Aretes de gota</span><span class="tira__accion">Ver de cerca</span></a></li>
+      <li><a class="tira__pieza" href="joyas.html#p-j-anillo-ancho"><span class="gema"><img src="assets/fotos/j-anillo-ancho.webp" alt="Anillo ancho labrado" width="640" height="640" loading="lazy"></span><span class="tira__nombre">Anillo ancho labrado</span><span class="tira__accion">Ver de cerca</span></a></li>
+    </ul>
+    <p class="tira__mas"><a class="enlace" href="joyas.html">Ver todas las joyas</a></p>
+  </section>
+
+  <section class="como como--corta" aria-labelledby="t-como">
+    <div class="como__texto">
+      <svg class="como__gema" aria-hidden="true"><use href="#gema"/></svg>
+      <h2 id="t-como">Así compras</h2>
+      <p>Nos escribes. Te mostramos las piezas que hay. Acordamos el pago y la entrega.</p>
+      <div class="portada__botones">
+        <a class="boton" href="como-comprar.html#mensaje">Armar mi mensaje</a>
+      </div>
+    </div>
   </section>
 
   <section class="local" aria-labelledby="t-local">
     <div class="local__foto">
-      <img src="assets/fotos/vitrina.webp" alt="Una vitrina iluminada de Atípica con collares, aretes y anillos" width="1185" height="1700" loading="lazy">
+      <img src="assets/fotos/t-letrero.webp" alt="El letrero rosa de Atípica dentro del local" width="1400" height="1036" loading="lazy">
     </div>
     <div class="local__texto">
       <h2 id="t-local">El local</h2>
       <p>Nuestro local de la Francisco de Orellana E1-126, en Cumbayá, cierra. Seguimos con las mismas joyas y te las entregamos.</p>
-      <a class="enlace js-wa" data-msg="Hola Atípica, quiero ver sus joyas." href="#pedir">Escribir por WhatsApp</a>
+      <a class="enlace" href="la-tienda.html">Conoce la tienda</a>
     </div>
   </section>
 </main>
 
 <footer class="pie">
   <img src="assets/logo-atipica.png" alt="Atípica Joyería Fina" width="1040" height="360" loading="lazy">
-  <p>Cumbayá, Quito</p>
-  <p class="pie__ecg">Sitio por <a href="https://equatorcg.com" rel="noopener">Equator Consulting Group</a></p>
+  <nav class="pie__nav" aria-label="Pie"><a href="index.html">Inicio</a><a href="joyas.html">Joyas</a><a href="como-comprar.html">Cómo comprar</a><a href="la-tienda.html">La tienda</a></nav>
+  <p>Francisco de Orellana E1-126, Cumbayá, Quito</p>
+  <p><a class="enlace js-wa" data-msg="Hola Atípica, quiero ver sus joyas." href="como-comprar.html#mensaje">Pedidos por WhatsApp</a></p>
+  <a class="pie__ecg" href="https://equatorcg.com" rel="noopener" aria-label="Sitio hecho por Equator Consulting Group">
+    <span>Sitio por</span><svg class="ecg-mark" aria-hidden="true" focusable="false" viewBox="0 0 1006 489" fill="currentColor" fill-rule="evenodd"><path d="M273.05 1L277 0.22L278.28 1L294.25 70L294 71.15L291 72.31L99 116.9L97.76 118L113.86 188L115 189.37L164 178.42L310 143.86L311.43 145L312.38 149L326.93 214L132 260.1L131.32 262L132.6 268L149.3 341L150 341.91L155 341.26L312.6 304L312.67 282L313.8 267L315.76 254L318.78 241L327.34 216L327.56 214L329.17 212L335.67 199L342.74 187L349.67 177L359.46 165L371 153.17L380.3 145L391 136.9L405 127.94L421 119.49L432 114.61L445 109.77L463 104.66L477 101.64L497 98.94L523 98.14L539 98.8L555 100.75L571 103.77L585 107.65L597 111.8L609 116.94L621 123.41L632 130.67L641 137.85L652 148.21L653.32 147L661.8 133L670.64 121L679.34 111L689 101.4L699 92.91L713 82.68L726 74.81L736 69.73L748 64.63L762 59.77L777 55.83L794 52.71L804 51.52L824 50.65L844 51.56L854 52.7L867 54.82L883 58.73L896 62.93L910 68.55L922 74.55L934 81.82L946 90.66L953 96.74L961.47 105L970.26 115L978.31 126L985.16 137L992.18 151L997.22 164L1002.34 181L1003.19 185L1002.84 186L924 199.21L922.5 198L918.43 184L915.16 176L910.23 167L904.61 159L898.18 152L891 145.78L884 140.76L875 135.64L866 131.82L852 127.68L840 125.79L829 124.92L819 125.08L805 126.65L796 128.68L784 132.56L775 136.53L766 141.48L754.04 150L746.23 157L738.82 165L732.7 173L724.8 186L719.64 197L715.59 208L711.88 222L709.82 234L708.64 246L708.65 263L709.72 274L711.64 285L714.7 296L721.99 313L726.71 321L732.42 329L743 340.27L750 346.11L759 352.25L768 357.1L778 361.31L796 366.29L815 368.49L825 368.39L835 367.36L846 365.33L858 361.33L867 357.15L879 349.39L890.14 339L897.29 330L903.37 320L909 307L908.71 306L907 305.4L842 297.86L841.43 297L841.78 293L847.86 241L849 238.9L1004 256.7L1004.82 258L1004.22 264L980.95 449L980 450.03L973 449.45L919 443.12L914.14 442L913.8 441L914.74 433L926.27 340L926 337.53L925 338.54L917.05 357L908.34 374L899.21 388L890.16 399L879 409.81L866 419.38L851 427.36L841 431.23L826 435.2L812 437.28L795 437.78L775 436.29L759 433.2L739 427.29L722 420.18L709 413.13L697 405.19L686 396.58L676 387.18L669 379.64L661.98 371L651.81 356L639.58 332L634.67 319L630.86 306L625.87 279L624.88 268L624.53 252L626.28 225L625 224.62L603 232.1L601.76 231L596.45 218L589.35 206L582.21 197L574 189.47L562 181.67L550 176.65L539 173.79L521 171.71L503 172.42L493 173.87L481 176.66L462 183.65L449 190.51L437 198.92L427 208.15L417.62 219L408.78 233L403.77 244L399.61 257L396.81 272L395.86 290L396.83 305L399.7 322L403.55 335L408.48 347L415.61 360L423 370.31L434 382.25L445 391.3L459 400.21L470 405.36L481 409.49L496 413.42L509 415.24L527 415.64L544 414.39L558 411.27L570 407.21L581 402.25L594 394.54L595 394.47L596.15 396L625.43 461L626.04 463L625 464.38L605 473.29L583 480.43L560 485.34L544 487.27L518 488.27L498 487.21L483 485.36L472 483.3L453 478.36L436 472.43L416 463.1L395 450.29L382 440.17L367.02 426L354 411L341.74 393L332.71 376L331 374.92L92 431.28L87 431.88L82.89 417L12.68 119L1.74 72L0.6 65L2 63.9L19 59.88L273.05 1Z"/></svg>
+  </a>
 </footer>
 
-<a class="flotante js-wa" data-msg="Hola Atípica, quiero ver sus joyas." href="#pedir" aria-label="Escribir por WhatsApp">
-  <svg aria-hidden="true"><use href="#wa"/></svg>
-</a>
+<div class="milista" id="milista" hidden>
+  <button class="milista__abrir" type="button" aria-haspopup="dialog" aria-controls="milista-panel"><svg aria-hidden="true"><use href="#gema"/></svg>Mi lista <b id="milista-n">0</b></button>
+  <a class="milista__pedir js-lista-wa" href="como-comprar.html#mensaje"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir</a>
+</div>
+<dialog class="panel" id="milista-panel" aria-labelledby="t-milista">
+  <div class="panel__caja">
+    <button class="vista__cerrar" type="button" data-cerrar aria-label="Cerrar"><i></i><i></i></button>
+    <h2 id="t-milista">Mi lista</h2>
+    <p class="panel__nota">Las piezas que guardaste. Las pides todas en un solo mensaje.</p>
+    <ul class="panel__lista" id="milista-items"></ul>
+    <a class="boton boton--ancho js-lista-wa" href="como-comprar.html#mensaje"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir todo por WhatsApp</a>
+    <button class="panel__vaciar" type="button" id="milista-vaciar">Vaciar la lista</button>
+  </div>
+</dialog>
+
+<a class="flotante js-wa" data-msg="Hola Atípica, quiero ver sus joyas." href="como-comprar.html#mensaje" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script src="main.js" defer></script>
 </body>
