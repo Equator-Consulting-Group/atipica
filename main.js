@@ -27,7 +27,16 @@
   // Cada gema brilla una vez al entrar en pantalla; con el dedo o el mouse, otra vez.
   const brillar = (g) => { g.classList.remove("brilla"); void g.offsetWidth; g.classList.add("brilla"); };
   const gemas = document.querySelectorAll(".gema");
-  for (const s of document.querySelectorAll(".titulo, .intro p, .pieza, .tira__pieza, .como__texto, .armar, .local__foto, .local__texto, .cabeza-pagina, .pasos__lista li, .galeria figure, .cierre")) s.classList.add("aparece");
+  for (const s of document.querySelectorAll(".titulo, .como__texto, .armar, .local__foto, .local__texto, .cabeza-pagina, .pasos__lista li, .galeria figure, .cierre")) s.classList.add("aparece");
+  // Joyas: se descubren en cascada (el índice da el retraso dentro de cada fila)
+  const cols = () => (innerWidth >= 1100 ? 4 : innerWidth >= 760 ? 3 : 2);
+  for (const lista of document.querySelectorAll(".vitrina__lista, .tira__lista, .catalogo__lista")) {
+    [...lista.children].forEach((li, i) => {
+      const el = li.classList.contains("ficha") ? li : li.firstElementChild;
+      el.classList.add("revela"); el.style.setProperty("--i", li.classList.contains("ficha") ? i % cols() : i);
+    });
+  }
+  document.querySelectorAll(".pasos__lista li").forEach((li, i) => li.style.setProperty("--i", i));
 
   if (!quieto && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((entradas) => {
@@ -40,14 +49,93 @@
       }
     }, { threshold: 0.35 });
     gemas.forEach((g) => io.observe(g));
-    document.querySelectorAll(".aparece").forEach((s) => io.observe(s));
+    document.querySelectorAll(".aparece, .revela").forEach((s) => io.observe(s));
     for (const p of document.querySelectorAll(".pieza, .tira__pieza")) {
       const g = p.querySelector(".gema");
       p.addEventListener("pointerenter", () => brillar(g));
       p.addEventListener("touchstart", () => brillar(g), { passive: true });
     }
   } else {
-    document.querySelectorAll(".aparece").forEach((s) => s.classList.add("visto"));
+    document.querySelectorAll(".aparece, .revela").forEach((s) => s.classList.add("visto"));
+  }
+
+  // ---------- Movimiento al bajar: portada, intro palabra por palabra, foto del local, cinta ----------
+  const portada = document.querySelector(".portada");
+  const textoPortada = document.querySelector(".portada__texto");
+  const intro = document.querySelector(".intro p");
+  const fotoLocal = document.querySelector(".local__foto img");
+  const pista = document.querySelector(".cinta__pista");
+  let palabras = [];
+  if (intro && !quieto) {
+    const ws = intro.textContent.trim().split(/\s+/);
+    intro.setAttribute("aria-label", intro.textContent.trim());
+    intro.replaceChildren();
+    ws.forEach((w, i) => {
+      const s = document.createElement("span"); s.className = "palabra"; s.textContent = w; s.setAttribute("aria-hidden", "true");
+      intro.append(s); if (i < ws.length - 1) intro.append(" ");
+      palabras.push(s);
+    });
+  }
+  const animCinta = pista?.getAnimations?.()[0];
+  let ultimoY = scrollY, velocidad = 0, pendiente = false;
+  const cuadro = () => {
+    pendiente = false;
+    const y = scrollY, vh = innerHeight;
+    if (portada && textoPortada && y < vh * 1.2) {
+      textoPortada.style.transform = `translateY(${y * 0.28}px)`;
+      textoPortada.style.opacity = String(Math.max(0, 1 - y / (vh * 0.7)));
+    }
+    if (palabras.length) {
+      const r = intro.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const n = palabras.length;
+      palabras.forEach((s, i) => s.style.setProperty("--o", String(Math.min(1, Math.max(0.14, t * n * 1.15 - i + 0.14)))));
+    }
+    if (fotoLocal) {
+      const r = fotoLocal.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) fotoLocal.style.setProperty("--py", `${((r.top + r.height / 2 - vh / 2) * -0.08).toFixed(1)}px`);
+    }
+  };
+  const alBajar = () => {
+    velocidad = Math.min(8, Math.abs(scrollY - ultimoY) / 6); ultimoY = scrollY;
+    if (!pendiente) { pendiente = true; requestAnimationFrame(cuadro); }
+  };
+  if (!quieto) {
+    addEventListener("scroll", alBajar, { passive: true }); addEventListener("resize", alBajar); cuadro();
+    // La cinta corre más rápido mientras bajas y vuelve sola a su ritmo
+    if (animCinta) (function frena() {
+      velocidad *= 0.92; animCinta.playbackRate = 1 + velocidad; requestAnimationFrame(frena);
+    })();
+  }
+
+  // ---------- Con mouse: inclinación y luz en las joyas, burbuja «Ver» y botones con imán ----------
+  if (!quieto && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const ojo = document.createElement("div"); ojo.className = "ojo"; ojo.setAttribute("aria-hidden", "true"); ojo.textContent = "Ver";
+    document.body.append(ojo);
+    let mx = -100, my = -100, ox = -100, oy = -100;
+    (function sigue() {
+      ox += (mx - ox) * 0.2; oy += (my - oy) * 0.2;
+      ojo.style.transform = `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px)`;
+      requestAnimationFrame(sigue);
+    })();
+    addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    for (const el of document.querySelectorAll(".pieza, .tira__pieza, .ficha__ver")) {
+      const g = el.querySelector(".gema");
+      el.addEventListener("pointerenter", () => ojo.classList.add("activo"));
+      el.addEventListener("pointerleave", () => { ojo.classList.remove("activo"); g.style.setProperty("--rx", "0deg"); g.style.setProperty("--ry", "0deg"); });
+      el.addEventListener("pointermove", (e) => {
+        const r = g.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        g.style.setProperty("--ry", `${((px - 0.5) * 9).toFixed(2)}deg`); g.style.setProperty("--rx", `${((0.5 - py) * 9).toFixed(2)}deg`);
+        g.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`); g.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+      });
+    }
+    for (const b of document.querySelectorAll(".boton")) {
+      b.addEventListener("pointermove", (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1)}px)`;
+      });
+      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+    }
   }
 
   // Armar el mensaje: lo que se elige se ve en la burbuja antes de enviarlo.

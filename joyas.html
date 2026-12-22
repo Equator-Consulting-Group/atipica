@@ -20,6 +20,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fuentes/switzer-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>try{if(!sessionStorage.getItem("atipica-telon")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("con-telon");sessionStorage.setItem("atipica-telon","1")}}catch(e){}</script>
 </head>
 <body class="p-joyas">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -30,6 +31,7 @@
     <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/>
   </symbol>
 </svg>
+<div class="telon" aria-hidden="true"><svg><use href="#gema"/></svg><img src="assets/logo-atipica.png" alt="" width="1040" height="360"></div>
 
 <header class="cabecera">
   <a href="index.html" class="cabecera__logo"><img src="assets/logo-atipica.png" alt="Atípica Joyería Fina, inicio" width="1040" height="360"></a>
@@ -61,7 +63,7 @@
     </div>
     <ul class="catalogo__lista">
         <li class="ficha" id="p-collares" data-id="collares" data-cat="collares" data-tono="plateado" data-num="01" data-nombre="Collar con dije redondo">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Collar con dije redondo"><span class="gema"><img src="assets/fotos/collares.webp" alt="Collar con dije redondo" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Collar con dije redondo"><span class="gema"><img src="assets/fotos/collares.webp" alt="Collar con dije redondo" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 01</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Collar con dije redondo</h3>
           <div class="ficha__acciones">
@@ -70,7 +72,7 @@
           </div>
         </li>
         <li class="ficha" id="p-p-busto" data-id="p-busto" data-cat="collares" data-tono="plateado" data-num="02" data-nombre="Collar con dije ovalado">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Collar con dije ovalado"><span class="gema"><img src="assets/fotos/p-busto.webp" alt="Collar con dije ovalado" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Collar con dije ovalado"><span class="gema"><img src="assets/fotos/p-busto.webp" alt="Collar con dije ovalado" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 02</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Collar con dije ovalado</h3>
           <div class="ficha__acciones">
@@ -79,7 +81,7 @@
           </div>
         </li>
         <li class="ficha" id="p-j-collar-dorado" data-id="j-collar-dorado" data-cat="collares" data-tono="dorado" data-num="03" data-nombre="Collar dorado con dije">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Collar dorado con dije"><span class="gema"><img src="assets/fotos/j-collar-dorado.webp" alt="Collar dorado con dije" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Collar dorado con dije"><span class="gema"><img src="assets/fotos/j-collar-dorado.webp" alt="Collar dorado con dije" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 03</span><span class="ficha__tono"><i class="punto punto--dorado"></i>Dorado</span></div>
           <h3 class="ficha__nombre">Collar dorado con dije</h3>
           <div class="ficha__acciones">
@@ -88,7 +90,7 @@
           </div>
         </li>
         <li class="ficha" id="p-n-piedra-morada" data-id="n-piedra-morada" data-cat="collares" data-tono="plateado" data-num="04" data-nombre="Juego con piedra morada">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Juego con piedra morada"><span class="gema"><img src="assets/fotos/n-piedra-morada.webp" alt="Juego con piedra morada" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Juego con piedra morada"><span class="gema"><img src="assets/fotos/n-piedra-morada.webp" alt="Juego con piedra morada" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 04</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Juego con piedra morada</h3>
           <div class="ficha__acciones">
@@ -97,7 +99,7 @@
           </div>
         </li>
         <li class="ficha" id="p-n-juego" data-id="n-juego" data-cat="collares" data-tono="plateado" data-num="05" data-nombre="Collar con dije y aretes">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Collar con dije y aretes"><span class="gema"><img src="assets/fotos/n-juego.webp" alt="Collar con dije y aretes" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Collar con dije y aretes"><span class="gema"><img src="assets/fotos/n-juego.webp" alt="Collar con dije y aretes" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 05</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Collar con dije y aretes</h3>
           <div class="ficha__acciones">
@@ -106,7 +108,7 @@
           </div>
         </li>
         <li class="ficha" id="p-dijes" data-id="dijes" data-cat="collares" data-tono="plateado" data-num="06" data-nombre="Dije en cadena fina">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Dije en cadena fina"><span class="gema"><img src="assets/fotos/dijes.webp" alt="Dije en cadena fina" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Dije en cadena fina"><span class="gema"><img src="assets/fotos/dijes.webp" alt="Dije en cadena fina" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 06</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Dije en cadena fina</h3>
           <div class="ficha__acciones">
@@ -115,7 +117,7 @@
           </div>
         </li>
         <li class="ficha" id="p-j-cadenas" data-id="j-cadenas" data-cat="collares" data-tono="plateado" data-num="07" data-nombre="Cadenas plateadas">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Cadenas plateadas"><span class="gema"><img src="assets/fotos/j-cadenas.webp" alt="Cadenas plateadas" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Cadenas plateadas"><span class="gema"><img src="assets/fotos/j-cadenas.webp" alt="Cadenas plateadas" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 07</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Cadenas plateadas</h3>
           <div class="ficha__acciones">
@@ -132,7 +134,7 @@
     </div>
     <ul class="catalogo__lista">
         <li class="ficha" id="p-aretes" data-id="aretes" data-cat="aretes" data-tono="dorado" data-num="08" data-nombre="Aretes dorados en forma de hoja">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes dorados en forma de hoja"><span class="gema"><img src="assets/fotos/aretes.webp" alt="Aretes dorados en forma de hoja" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes dorados en forma de hoja"><span class="gema"><img src="assets/fotos/aretes.webp" alt="Aretes dorados en forma de hoja" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 08</span><span class="ficha__tono"><i class="punto punto--dorado"></i>Dorado</span></div>
           <h3 class="ficha__nombre">Aretes dorados en forma de hoja</h3>
           <div class="ficha__acciones">
@@ -141,7 +143,7 @@
           </div>
         </li>
         <li class="ficha" id="p-p-gotas" data-id="p-gotas" data-cat="aretes" data-tono="plateado" data-num="09" data-nombre="Aretes de gota">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes de gota"><span class="gema"><img src="assets/fotos/p-gotas.webp" alt="Aretes de gota" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes de gota"><span class="gema"><img src="assets/fotos/p-gotas.webp" alt="Aretes de gota" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 09</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Aretes de gota</h3>
           <div class="ficha__acciones">
@@ -150,7 +152,7 @@
           </div>
         </li>
         <li class="ficha" id="p-n-gota-brillos" data-id="n-gota-brillos" data-cat="aretes" data-tono="plateado" data-num="10" data-nombre="Aretes de gota con brillos">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes de gota con brillos"><span class="gema"><img src="assets/fotos/n-gota-brillos.webp" alt="Aretes de gota con brillos" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes de gota con brillos"><span class="gema"><img src="assets/fotos/n-gota-brillos.webp" alt="Aretes de gota con brillos" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 10</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Aretes de gota con brillos</h3>
           <div class="ficha__acciones">
@@ -159,7 +161,7 @@
           </div>
         </li>
         <li class="ficha" id="p-n-corazones" data-id="n-corazones" data-cat="aretes" data-tono="plateado" data-num="11" data-nombre="Aretes y dije de corazón">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes y dije de corazón"><span class="gema"><img src="assets/fotos/n-corazones.webp" alt="Aretes y dije de corazón" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes y dije de corazón"><span class="gema"><img src="assets/fotos/n-corazones.webp" alt="Aretes y dije de corazón" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 11</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Aretes y dije de corazón</h3>
           <div class="ficha__acciones">
@@ -168,7 +170,7 @@
           </div>
         </li>
         <li class="ficha" id="p-n-cadena-larga" data-id="n-cadena-larga" data-cat="aretes" data-tono="dorado" data-num="12" data-nombre="Aretes largos de cadena">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes largos de cadena"><span class="gema"><img src="assets/fotos/n-cadena-larga.webp" alt="Aretes largos de cadena" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes largos de cadena"><span class="gema"><img src="assets/fotos/n-cadena-larga.webp" alt="Aretes largos de cadena" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 12</span><span class="ficha__tono"><i class="punto punto--dorado"></i>Dorado</span></div>
           <h3 class="ficha__nombre">Aretes largos de cadena</h3>
           <div class="ficha__acciones">
@@ -177,7 +179,7 @@
           </div>
         </li>
         <li class="ficha" id="p-n-argollas" data-id="n-argollas" data-cat="aretes" data-tono="dorado" data-num="13" data-nombre="Argollas doradas pequeñas">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Argollas doradas pequeñas"><span class="gema"><img src="assets/fotos/n-argollas.webp" alt="Argollas doradas pequeñas" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Argollas doradas pequeñas"><span class="gema"><img src="assets/fotos/n-argollas.webp" alt="Argollas doradas pequeñas" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 13</span><span class="ficha__tono"><i class="punto punto--dorado"></i>Dorado</span></div>
           <h3 class="ficha__nombre">Argollas doradas pequeñas</h3>
           <div class="ficha__acciones">
@@ -186,7 +188,7 @@
           </div>
         </li>
         <li class="ficha" id="p-n-espiral" data-id="n-espiral" data-cat="aretes" data-tono="plateado" data-num="14" data-nombre="Aretes colgantes torcidos">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes colgantes torcidos"><span class="gema"><img src="assets/fotos/n-espiral.webp" alt="Aretes colgantes torcidos" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes colgantes torcidos"><span class="gema"><img src="assets/fotos/n-espiral.webp" alt="Aretes colgantes torcidos" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 14</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Aretes colgantes torcidos</h3>
           <div class="ficha__acciones">
@@ -195,7 +197,7 @@
           </div>
         </li>
         <li class="ficha" id="p-p-oreja" data-id="p-oreja" data-cat="aretes" data-tono="dorado" data-num="15" data-nombre="Argolla dorada y aretes pequeños">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Argolla dorada y aretes pequeños"><span class="gema"><img src="assets/fotos/p-oreja.webp" alt="Argolla dorada y aretes pequeños" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Argolla dorada y aretes pequeños"><span class="gema"><img src="assets/fotos/p-oreja.webp" alt="Argolla dorada y aretes pequeños" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 15</span><span class="ficha__tono"><i class="punto punto--dorado"></i>Dorado</span></div>
           <h3 class="ficha__nombre">Argolla dorada y aretes pequeños</h3>
           <div class="ficha__acciones">
@@ -204,7 +206,7 @@
           </div>
         </li>
         <li class="ficha" id="p-p-botones" data-id="p-botones" data-cat="aretes" data-tono="plateado" data-num="16" data-nombre="Aretes pequeños">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes pequeños"><span class="gema"><img src="assets/fotos/p-botones.webp" alt="Aretes pequeños" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Aretes pequeños"><span class="gema"><img src="assets/fotos/p-botones.webp" alt="Aretes pequeños" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 16</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Aretes pequeños</h3>
           <div class="ficha__acciones">
@@ -221,7 +223,7 @@
     </div>
     <ul class="catalogo__lista">
         <li class="ficha" id="p-anillos" data-id="anillos" data-cat="anillos" data-tono="plateado" data-num="17" data-nombre="Anillos plateados">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Anillos plateados"><span class="gema"><img src="assets/fotos/anillos.webp" alt="Anillos plateados" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Anillos plateados"><span class="gema"><img src="assets/fotos/anillos.webp" alt="Anillos plateados" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 17</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Anillos plateados</h3>
           <div class="ficha__acciones">
@@ -230,7 +232,7 @@
           </div>
         </li>
         <li class="ficha" id="p-j-anillo-ancho" data-id="j-anillo-ancho" data-cat="anillos" data-tono="plateado" data-num="18" data-nombre="Anillo ancho labrado">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Anillo ancho labrado"><span class="gema"><img src="assets/fotos/j-anillo-ancho.webp" alt="Anillo ancho labrado" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Anillo ancho labrado"><span class="gema"><img src="assets/fotos/j-anillo-ancho.webp" alt="Anillo ancho labrado" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 18</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Anillo ancho labrado</h3>
           <div class="ficha__acciones">
@@ -247,7 +249,7 @@
     </div>
     <ul class="catalogo__lista">
         <li class="ficha" id="p-j-pulseras-negras" data-id="j-pulseras-negras" data-cat="pulseras" data-tono="negro" data-num="19" data-nombre="Pulseras negras">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Pulseras negras"><span class="gema"><img src="assets/fotos/j-pulseras-negras.webp" alt="Pulseras negras" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Pulseras negras"><span class="gema"><img src="assets/fotos/j-pulseras-negras.webp" alt="Pulseras negras" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 19</span><span class="ficha__tono"><i class="punto punto--negro"></i>Negro</span></div>
           <h3 class="ficha__nombre">Pulseras negras</h3>
           <div class="ficha__acciones">
@@ -256,7 +258,7 @@
           </div>
         </li>
         <li class="ficha" id="p-p-pulsera" data-id="p-pulsera" data-cat="pulseras" data-tono="plateado" data-num="20" data-nombre="Pulsera de bolitas">
-          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Pulsera de bolitas"><span class="gema"><img src="assets/fotos/p-pulsera.webp" alt="Pulsera de bolitas" width="640" height="640" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
+          <button class="ficha__ver" type="button" aria-label="Ver de cerca: Pulsera de bolitas"><span class="gema"><img src="assets/fotos/p-pulsera.webp" alt="Pulsera de bolitas" width="800" height="1000" loading="lazy"></span><span class="ficha__lupa" aria-hidden="true"></span></button>
           <div class="ficha__datos"><span class="etiqueta">Nº 20</span><span class="ficha__tono"><i class="punto punto--plateado"></i>Plateado</span></div>
           <h3 class="ficha__nombre">Pulsera de bolitas</h3>
           <div class="ficha__acciones">
@@ -280,7 +282,7 @@
   <dialog class="vista" id="vista" aria-labelledby="vista-nombre">
     <div class="vista__caja">
       <button class="vista__cerrar" type="button" data-cerrar aria-label="Cerrar"><i></i><i></i></button>
-      <div class="gema vista__gema"><img id="vista-img" src="assets/fotos/collares.webp" alt="" width="640" height="640"></div>
+      <div class="gema vista__gema"><img id="vista-img" src="assets/fotos/collares.webp" alt="" width="800" height="1000"></div>
       <div class="vista__texto">
         <p class="vista__cat" id="vista-cat">Collares y dijes</p>
         <h2 id="vista-nombre">Joya</h2>

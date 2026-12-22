@@ -491,3 +491,134 @@ body.con-lista .flotante { opacity: 0 !important; pointer-events: none !importan
   .catalogo__grupo, .ficha { scroll-margin-top: 9rem; }
   .filtros__mas { justify-content: space-between; margin-left: 1.5rem; padding-left: 1.5rem; border-left: 1px solid var(--linea); }
 }
+
+/* ===== Sexta ronda: movimiento =====
+   Todo se apaga con prefers-reduced-motion (al final). */
+@view-transition { navigation: auto; }
+.cabecera { view-transition-name: cabecera; }
+::view-transition-old(root) { animation: vt-sale .3s ease both; }
+::view-transition-new(root) { animation: vt-entra .6s var(--suave) both; }
+@keyframes vt-sale { to { opacity: 0; } }
+@keyframes vt-entra { from { opacity: 0; transform: translateY(16px); } }
+
+/* Telón: la gema se dibuja, aparece el logo y se levanta. Una vez por visita. */
+.telon { display: none; }
+.con-telon .telon {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 1.4rem;
+  background: var(--noche); color: var(--papel); pointer-events: none;
+  animation: telon-sube .9s cubic-bezier(.76,0,.24,1) 1.35s forwards;
+}
+.telon svg { width: 34px; height: 48px; stroke-dasharray: 520; stroke-dashoffset: 520; animation: traza 1.1s cubic-bezier(.6,0,.2,1) .1s forwards; }
+.telon img { width: 150px; filter: invert(1) brightness(1.6); opacity: 0; animation: asoma .7s ease .6s forwards; }
+@keyframes traza { to { stroke-dashoffset: 0; } }
+@keyframes asoma { to { opacity: 1; } }
+@keyframes telon-sube { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+
+/* Portada: el titular sube línea por línea y el video se acerca */
+.portada h1 .linea { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.portada h1 .linea > span { display: inline-block; transform: translateY(108%); animation: linea 1.2s var(--suave) forwards; animation-delay: var(--d, .15s); }
+.portada h1 em.linea > span { --d: .3s; }
+.portada .etiqueta, .portada__bajada, .portada__botones { opacity: 0; animation: sube-suave 1s var(--suave) forwards; }
+.portada .etiqueta { animation-delay: .05s; }
+.portada__bajada { animation-delay: .55s; }
+.portada__botones { animation-delay: .7s; }
+.portada__video { animation: acerca 3.2s var(--suave) both; }
+.con-telon .portada h1 .linea > span { animation-delay: calc(var(--d, .15s) + 1.6s); }
+.con-telon .portada .etiqueta { animation-delay: 1.65s; }
+.con-telon .portada__bajada { animation-delay: 2.15s; }
+.con-telon .portada__botones { animation-delay: 2.3s; }
+.con-telon .portada__video { animation-delay: 1.4s; }
+@keyframes linea { to { transform: none; } }
+@keyframes sube-suave { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes acerca { from { transform: scale(1.14); } to { transform: scale(1); } }
+.portada__texto { will-change: transform, opacity; }
+
+.portada__desliza {
+  position: absolute; right: var(--borde); bottom: 3.5rem; display: none; align-items: center; gap: .9rem;
+  font-size: .625rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.75);
+  writing-mode: vertical-rl;
+}
+.portada__desliza::after {
+  content: ""; width: 1px; height: 64px; background: linear-gradient(rgba(255,255,255,.9), rgba(255,255,255,.9)) 0 0 / 1px 40% no-repeat, rgba(255,255,255,.25);
+  animation: desliza 2.2s cubic-bezier(.6,0,.2,1) infinite;
+}
+@keyframes desliza { 0% { background-position: 0 -40%; } 100% { background-position: 0 170%; } }
+@media (min-width: 760px) { .portada__desliza { display: inline-flex; } }
+
+/* Intro: las palabras se encienden al bajar */
+.intro .palabra { opacity: var(--o, .14); transition: opacity .25s linear; }
+
+/* Cinta de categorías */
+.cinta { overflow: hidden; padding: clamp(2.5rem, 7vw, 4.5rem) 0; border-top: 1px solid var(--linea); }
+.cinta__pista { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 3rem); width: max-content; animation: cinta 48s linear infinite; }
+.cinta__pista span { font-family: var(--serifa); font-size: clamp(3.25rem, 11vw, 8rem); line-height: 1; white-space: nowrap; }
+.cinta__pista span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px var(--tinta); }
+.cinta__pista svg { width: clamp(18px, 3vw, 30px); height: clamp(26px, 4.2vw, 42px); flex: none; color: var(--tinta-suave); }
+@keyframes cinta { to { transform: translateX(-50%); } }
+
+/* Fotos de joyas: se descubren de abajo hacia arriba, en cascada */
+.revela .gema img { clip-path: inset(100% 0 0 0); transform: scale(1.18); transition: clip-path 1.25s cubic-bezier(.7,0,.2,1) calc(var(--i, 0) * 90ms), transform 1.8s var(--suave) calc(var(--i, 0) * 90ms); }
+.revela.visto .gema img { clip-path: inset(0); transform: none; }
+.revela.visto:hover .gema img { transform: scale(1.05); transition: clip-path 0s, transform 1.1s var(--suave); }
+.revela .etiqueta, .revela .pieza__nombre, .revela .tira__nombre { opacity: 0; transform: translateY(10px); transition: opacity .8s ease calc(var(--i, 0) * 90ms + .35s), transform .8s var(--suave) calc(var(--i, 0) * 90ms + .35s); }
+.revela.visto .etiqueta, .revela.visto .pieza__nombre, .revela.visto .tira__nombre { opacity: 1; transform: none; }
+
+/* Títulos: se descubren como una cortina */
+.aparece > h2, .aparece > h1, .titulo.aparece h2, .local__texto.aparece h2 {
+  clip-path: inset(0 0 100% 0); transform: translateY(.3em);
+  transition: clip-path 1.1s cubic-bezier(.7,0,.2,1) .1s, transform 1.1s var(--suave) .1s;
+}
+.aparece.visto > h2, .aparece.visto > h1, .titulo.aparece.visto h2, .local__texto.aparece.visto h2 { clip-path: inset(-.3em -.3em -.3em -.3em); transform: none; }
+
+/* Inclinación y luz al pasar el mouse sobre una joya */
+@media (hover: hover) and (pointer: fine) {
+  .pieza .gema, .tira__pieza .gema, .ficha__ver .gema { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--suave); }
+  .pieza .gema::before, .tira__pieza .gema::before, .ficha__ver .gema::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.38), rgba(255,255,255,0) 45%);
+    mix-blend-mode: soft-light;
+  }
+  .pieza:hover .gema::before, .tira__pieza:hover .gema::before, .ficha__ver:hover .gema::before { opacity: 1; }
+  .pieza, .tira__pieza, .ficha__ver { cursor: none; }
+  .boton { will-change: transform; }
+}
+/* Burbuja «Ver» que sigue al mouse sobre las joyas */
+.ojo {
+  position: fixed; left: 0; top: 0; z-index: 60; width: 84px; height: 84px; margin: -42px 0 0 -42px; pointer-events: none;
+  display: grid; place-items: center; border-radius: 50%; background: var(--papel); color: var(--tinta);
+  font-size: .625rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; padding-left: .24em;
+  box-shadow: 0 10px 30px rgba(20,17,16,.18);
+  scale: 0; transition: scale .35s var(--suave);
+}
+.ojo.activo { scale: 1; }
+
+/* Pasos: números grandes en línea y la raya que se dibuja */
+.pasos__num { font-size: clamp(2.75rem, 6vw, 4rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px currentColor; opacity: .7; }
+.pasos .pasos__num { -webkit-text-stroke-color: var(--tinta); }
+.pasos__lista li { position: relative; border-top-color: transparent; }
+.pasos__lista li::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: currentColor; opacity: .35; transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.7,0,.2,1) calc(var(--i, 0) * 160ms); }
+.pasos__lista li.visto::before { transform: scaleX(1); }
+.pasos__lista li.aparece { transition-delay: calc(var(--i, 0) * 160ms); }
+
+/* Foto del local con paralaje suave */
+.local__foto { overflow: hidden; }
+.local__foto img { scale: 1.12; transform: translateY(var(--py, 0px)); will-change: transform; }
+
+/* Vista de cerca en vertical, como las fotos */
+.vista__gema { aspect-ratio: 4 / 5; width: min(100%, 420px, 46dvh); }
+@media (min-width: 760px) { .vista__gema { width: min(100%, 440px, 70dvh); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .con-telon .telon, .telon { display: none; }
+  .portada h1 .linea > span, .portada .etiqueta, .portada__bajada, .portada__botones, .portada__video { animation: none; opacity: 1; transform: none; }
+  .cinta__pista { animation: none; }
+  .revela .gema img, .revela .etiqueta, .revela .pieza__nombre, .revela .tira__nombre, .aparece > h2, .aparece > h1, .titulo.aparece h2, .local__texto.aparece h2 { clip-path: none; transform: none; opacity: 1; transition: none; }
+  .intro .palabra { opacity: 1; }
+  .pasos__lista li::before { transform: none; }
+  .local__foto img { transform: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+.pasos__lista li { align-content: start; }
+.pasos__num { -webkit-text-stroke: 1px rgba(243,238,231,.75); opacity: 1; margin-bottom: .75rem; }
+.pasos .pasos__num { -webkit-text-stroke: 1px var(--tinta); opacity: .55; }
+.vista__acciones .boton { flex: 1 1 100%; }

@@ -21,6 +21,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fuentes/switzer-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>try{if(!sessionStorage.getItem("atipica-telon")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("con-telon");sessionStorage.setItem("atipica-telon","1")}}catch(e){}</script>
 </head>
 <body class="p-inicio">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -31,6 +32,7 @@
     <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/>
   </symbol>
 </svg>
+<div class="telon" aria-hidden="true"><svg><use href="#gema"/></svg><img src="assets/logo-atipica.png" alt="" width="1040" height="360"></div>
 
 <header class="cabecera">
   <a href="index.html" class="cabecera__logo"><img src="assets/logo-atipica.png" alt="Atípica Joyería Fina, inicio" width="1040" height="360"></a>
@@ -46,13 +48,14 @@
     <video class="portada__video" src="assets/vitrina.mp4" data-ancho="assets/vitrina-ancho.mp4" poster="assets/fotos/vitrina-poster.webp" data-poster-ancho="assets/fotos/vitrina-ancho-poster.webp" autoplay muted loop playsinline aria-label="Las vitrinas de Atípica en Cumbayá"></video>
     <div class="portada__texto">
       <p class="etiqueta etiqueta--gema"><svg aria-hidden="true"><use href="#gema"/></svg>Joyería fina · Cumbayá</p>
-      <h1>Joyas que <em>llegan a ti.</em></h1>
+      <h1><span class="linea"><span>Joyas que</span></span> <em class="linea"><span>llegan a ti.</span></em></h1>
       <p class="portada__bajada">Mira la vitrina y pide la tuya por WhatsApp.</p>
       <div class="portada__botones">
         <a class="boton boton--papel" href="joyas.html">Ver la colección</a>
         <a class="flecha flecha--clara js-wa" data-msg="Hola Atípica, quiero ver sus joyas." href="como-comprar.html#mensaje">Escribir por WhatsApp</a>
       </div>
     </div>
+    <span class="portada__desliza" aria-hidden="true">Desliza</span>
   </section>
 
   <section class="intro" aria-label="Atípica">
@@ -66,10 +69,10 @@
       <h2 id="t-vitrina">¿Qué buscas?</h2>
     </div>
     <ul class="vitrina__lista">
-      <li><a class="pieza" href="joyas.html#collares"><span class="gema"><img src="assets/fotos/collares.webp" alt="Collar con dije redondo en un busto de la vitrina" width="640" height="640" loading="lazy"></span><span class="pieza__nombre">Collares y dijes</span><span class="etiqueta">07 piezas</span></a></li>
-      <li><a class="pieza" href="joyas.html#aretes"><span class="gema"><img src="assets/fotos/aretes.webp" alt="Aretes dorados en forma de hoja sobre una concha" width="640" height="640" loading="lazy"></span><span class="pieza__nombre">Aretes</span><span class="etiqueta">09 piezas</span></a></li>
-      <li><a class="pieza" href="joyas.html#anillos"><span class="gema"><img src="assets/fotos/anillos.webp" alt="Bandeja de anillos plateados" width="640" height="640" loading="lazy"></span><span class="pieza__nombre">Anillos</span><span class="etiqueta">02 piezas</span></a></li>
-      <li><a class="pieza" href="joyas.html#pulseras"><span class="gema"><img src="assets/fotos/j-pulseras-negras.webp" alt="Pulseras negras en la vitrina" width="640" height="640" loading="lazy"></span><span class="pieza__nombre">Pulseras</span><span class="etiqueta">02 piezas</span></a></li>
+      <li><a class="pieza" href="joyas.html#collares"><span class="gema"><img src="assets/fotos/collares.webp" alt="Collar con dije redondo en un busto de la vitrina" width="800" height="1000" loading="lazy"></span><span class="pieza__nombre">Collares y dijes</span><span class="etiqueta">07 piezas</span></a></li>
+      <li><a class="pieza" href="joyas.html#aretes"><span class="gema"><img src="assets/fotos/aretes.webp" alt="Aretes dorados en forma de hoja sobre una concha" width="800" height="1000" loading="lazy"></span><span class="pieza__nombre">Aretes</span><span class="etiqueta">09 piezas</span></a></li>
+      <li><a class="pieza" href="joyas.html#anillos"><span class="gema"><img src="assets/fotos/anillos.webp" alt="Bandeja de anillos plateados" width="800" height="1000" loading="lazy"></span><span class="pieza__nombre">Anillos</span><span class="etiqueta">02 piezas</span></a></li>
+      <li><a class="pieza" href="joyas.html#pulseras"><span class="gema"><img src="assets/fotos/j-pulseras-negras.webp" alt="Pulseras negras en la vitrina" width="800" height="1000" loading="lazy"></span><span class="pieza__nombre">Pulseras</span><span class="etiqueta">02 piezas</span></a></li>
     </ul>
   </section>
 
@@ -80,13 +83,15 @@
       <a class="flecha" href="joyas.html">Ver las 20 piezas</a>
     </div>
     <ul class="tira__lista">
-      <li><a class="tira__pieza" href="joyas.html#p-p-busto"><span class="gema"><img src="assets/fotos/p-busto.webp" alt="Collar con dije ovalado" width="640" height="640" loading="lazy"></span><span class="etiqueta">Nº 02</span><span class="tira__nombre">Collar con dije ovalado</span></a></li>
-      <li><a class="tira__pieza" href="joyas.html#p-j-collar-dorado"><span class="gema"><img src="assets/fotos/j-collar-dorado.webp" alt="Collar dorado con dije" width="640" height="640" loading="lazy"></span><span class="etiqueta">Nº 03</span><span class="tira__nombre">Collar dorado con dije</span></a></li>
-      <li><a class="tira__pieza" href="joyas.html#p-aretes"><span class="gema"><img src="assets/fotos/aretes.webp" alt="Aretes dorados en forma de hoja" width="640" height="640" loading="lazy"></span><span class="etiqueta">Nº 08</span><span class="tira__nombre">Aretes dorados en forma de hoja</span></a></li>
-      <li><a class="tira__pieza" href="joyas.html#p-p-gotas"><span class="gema"><img src="assets/fotos/p-gotas.webp" alt="Aretes de gota" width="640" height="640" loading="lazy"></span><span class="etiqueta">Nº 09</span><span class="tira__nombre">Aretes de gota</span></a></li>
-      <li><a class="tira__pieza" href="joyas.html#p-j-anillo-ancho"><span class="gema"><img src="assets/fotos/j-anillo-ancho.webp" alt="Anillo ancho labrado" width="640" height="640" loading="lazy"></span><span class="etiqueta">Nº 18</span><span class="tira__nombre">Anillo ancho labrado</span></a></li>
+      <li><a class="tira__pieza" href="joyas.html#p-p-busto"><span class="gema"><img src="assets/fotos/p-busto.webp" alt="Collar con dije ovalado" width="800" height="1000" loading="lazy"></span><span class="etiqueta">Nº 02</span><span class="tira__nombre">Collar con dije ovalado</span></a></li>
+      <li><a class="tira__pieza" href="joyas.html#p-j-collar-dorado"><span class="gema"><img src="assets/fotos/j-collar-dorado.webp" alt="Collar dorado con dije" width="800" height="1000" loading="lazy"></span><span class="etiqueta">Nº 03</span><span class="tira__nombre">Collar dorado con dije</span></a></li>
+      <li><a class="tira__pieza" href="joyas.html#p-aretes"><span class="gema"><img src="assets/fotos/aretes.webp" alt="Aretes dorados en forma de hoja" width="800" height="1000" loading="lazy"></span><span class="etiqueta">Nº 08</span><span class="tira__nombre">Aretes dorados en forma de hoja</span></a></li>
+      <li><a class="tira__pieza" href="joyas.html#p-p-gotas"><span class="gema"><img src="assets/fotos/p-gotas.webp" alt="Aretes de gota" width="800" height="1000" loading="lazy"></span><span class="etiqueta">Nº 09</span><span class="tira__nombre">Aretes de gota</span></a></li>
+      <li><a class="tira__pieza" href="joyas.html#p-j-anillo-ancho"><span class="gema"><img src="assets/fotos/j-anillo-ancho.webp" alt="Anillo ancho labrado" width="800" height="1000" loading="lazy"></span><span class="etiqueta">Nº 18</span><span class="tira__nombre">Anillo ancho labrado</span></a></li>
     </ul>
   </section>
+
+  <div class="cinta" aria-hidden="true"><div class="cinta__pista"><span>Collares</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Dijes</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Aretes</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Anillos</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Pulseras</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Collares</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Dijes</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Aretes</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Anillos</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Pulseras</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Collares</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Dijes</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Aretes</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Anillos</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Pulseras</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Collares</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Dijes</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Aretes</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Anillos</span><svg aria-hidden="true"><use href="#gema"/></svg><span>Pulseras</span><svg aria-hidden="true"><use href="#gema"/></svg></div></div>
 
   <section class="como como--corta" aria-labelledby="t-como">
     <div class="titulo">
